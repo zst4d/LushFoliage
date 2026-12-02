@@ -142,3 +142,36 @@ Legacy source: `RenderLeaves`, `LeafRegistry`, `LeafGenerator`.
 - Audit mycelium separately; the legacy short-grass config contains mycelium options but does not establish full mycelium behavior.
 - Audit cactus, reeds, coral/algae, lily pads, surface growth, particles and wind after this feature group.
 - Confirm licensing/provenance of all copied textures, masks, mappings and language assets.
+
+
+## Additional source inspection: connected-grass generation and mycelium
+
+### Connected-grass texture generation
+
+Legacy source: `ConnectedGrassGenerator`.
+
+- Checks for a hand-drawn override before generating a mask-based texture.
+- Otherwise loads the source texture and treats each square-width vertical slice as an animation/frame.
+- Applies a short- or long-grass alpha mask to color textures; missing long mask falls back to short mask, then no mask if neither is found.
+- Generated output preserves source dimensions and frame layout.
+- This work belongs in resource reload/cache, not chunk rebuild or render time.
+- The legacy implementation creates temporary images/graphics objects per frame; the rewrite should use a bounded reload-time pipeline and dispose temporary graphics resources.
+
+### Mycelium — observed behavior (partial audit)
+
+Legacy source: `RenderMycelium`.
+
+- Uses the same grass-top crossed-plane geometry and configured short-grass min/max height.
+- Has independent enable and population settings, with position-based simplex-noise density.
+- Requires the configured mycelium block-class matcher.
+- Requires air above, or permitted snow above; crafted snow suppresses it.
+- Uses separate normal and snowed mycelium texture sets.
+- Uses the same short-grass shader-wind toggle in the legacy implementation.
+- Snowed mycelium is white/grey; normal texture color is not block-tinted by the shown handler.
+- This confirms the shared short-grass configuration contains active mycelium behavior, but it does not complete the audit of the other surface-growth feature named Mycelium in the earlier feature inventory.
+
+### Model-renderer migration warning
+
+Legacy `ModelRenderer` directly emits four vertices per quad into `BufferBuilder`, selects old AO/flat shaders per vertex, sets atlas sprite metadata and writes lightmap values. Its thread-local instance also owns mutable block context and shading state.
+
+Do not port this as a general modern rendering abstraction. Convert model definitions to immutable mesh/quad data, let the target chunk renderer own vertex format, lighting, culling and buffer lifetime, and keep per-build scratch state local or safely pooled. AO parity must be verified against modern renderer lighting rather than copied from legacy shader classes.
