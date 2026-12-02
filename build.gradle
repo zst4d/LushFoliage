@@ -37,6 +37,7 @@ java {
 }
 
 def modVersion = project.version.toString()
+def archiveBaseName = project.name.toString()
 
 processResources {
 	inputs.property "version", modVersion
@@ -47,6 +48,6 @@ processResources {
 
 jar {
 	from("LICENSE") {
-		rename { "${it}_${project.name}" }
+		rename { fileName -> "${fileName}_${archiveBaseName}" }
 	}
 }
