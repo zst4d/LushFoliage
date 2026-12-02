@@ -26,7 +26,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build
-        run: bash ./gradlew --no-daemon build
+        run: bash ./gradlew --no-daemon build -x sourcesJar
 
       - name: Upload mod JARs
         uses: actions/upload-artifact@v4
