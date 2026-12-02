@@ -27,7 +27,7 @@ import net.fabricmc.fabric.api.util.TriState;
  * Geometry is emitted during chunk model building, not every frame.
  */
 final class GrassOverlayModel extends WrapperBlockStateModel {
-    private static final float TOP_Y = 1.001F;
+    private static final float TOP_OFFSET = 0.001F;
 
     private final Material.Baked topMaterial;
 
@@ -51,17 +51,12 @@ final class GrassOverlayModel extends WrapperBlockStateModel {
             return;
         }
 
-        emitter.pos(0, 0, TOP_Y, 0)
-            .pos(1, 0, TOP_Y, 1)
-            .pos(2, 1, TOP_Y, 1)
-            .pos(3, 1, TOP_Y, 0);
-        emitter.uvUnitSquare()
+        emitter.square(Direction.UP, 0.0F, 0.0F, 1.0F, 1.0F, TOP_OFFSET)
             .cullFace(Direction.UP)
-            .nominalFace(Direction.UP)
             .chunkLayer(ChunkSectionLayer.SOLID)
             .tintIndex(0)
             .ambientOcclusion(TriState.TRUE)
-            .materialBake(topMaterial, MutableQuadView.BAKE_NORMALIZED);
+            .materialBake(topMaterial, MutableQuadView.BAKE_LOCK_UV);
         emitter.emit();
     }
 
