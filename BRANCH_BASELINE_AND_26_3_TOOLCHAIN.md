@@ -16,14 +16,17 @@ Do not treat the branch name, README label or prior audit wording as proof that 
 
 ## Verified 26.3 development baseline
 
-Fabric's 26.3 release guide recommends:
+Fabric's September 15, 2026 release guide initially recommended Loom 1.17, Gradle 9.6.0 and Loader 0.19.5. The current official Fabric Example Mod branch for 26.3 has since moved forward and is a better template for a new project:
 
 - Minecraft 26.3
-- Fabric Loom 1.17
-- Gradle 9.6.0 (as stated by the release guide)
-- Fabric Loader 0.19.5 at the time of the guide
+- Fabric Loader 0.20.1
+- Fabric Loom plugin `net.fabricmc.fabric-loom` 1.19-SNAPSHOT
+- Gradle wrapper 9.8.2
+- Java 25 compile/runtime target
+- Mojang's unobfuscated names; no Yarn/Intermediary mappings dependency
+- Fabric API 0.167.0+26.3 in the example template; 0.168.0+26.3 was listed as the latest 26.3 release on the date this audit was checked
 
-The Fabric API 26.3 branch contains the model-loading API and renderer API/Indigo modules. Fabric API 0.168.0+26.3 was listed as the latest 26.3 release on the date this audit was checked. Fabric API's metadata requires Java 25 or newer for 26.3.
+The Fabric API 26.3 branch contains the model-loading API and renderer API/Indigo modules. Fabric API's metadata requires Java 25 or newer for 26.3.
 
 References:
 - Fabric 26.3 porting notes: https://www.fabricmc.net/2026/09/15/263.html
