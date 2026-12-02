@@ -54,15 +54,15 @@ final class GrassOverlayModel extends WrapperBlockStateModel {
         emitter.pos(0, 0, TOP_Y, 0)
             .pos(1, 0, TOP_Y, 1)
             .pos(2, 1, TOP_Y, 1)
-            .pos(3, 1, TOP_Y, 0)
-            .uvUnitSquare()
+            .pos(3, 1, TOP_Y, 0);
+        emitter.uvUnitSquare()
             .cullFace(Direction.UP)
             .nominalFace(Direction.UP)
             .chunkLayer(ChunkSectionLayer.SOLID)
             .tintIndex(0)
             .ambientOcclusion(TriState.TRUE)
-            .materialBake(topMaterial, MutableQuadView.BAKE_NORMALIZED)
-            .emit();
+            .materialBake(topMaterial, MutableQuadView.BAKE_NORMALIZED);
+        emitter.emit();
     }
 
     @Override
