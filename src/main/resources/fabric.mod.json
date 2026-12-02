@@ -5,7 +5,7 @@
   "name": "LushFoliage",
   "description": "Leafier leaves and grassier grass.",
   "authors": ["LushFoliage contributors"],
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "environment": "client",
   "entrypoints": {
     "client": ["dev.lushfoliage.client.LushFoliageClient"]
