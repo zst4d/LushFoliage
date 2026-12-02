@@ -16,6 +16,6 @@ public final class LushFoliageClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         GrassModelLoadingPlugin.register();
-        LOGGER.info("LushFoliage 26.3 client initialized; grass model probe registered");
+        LOGGER.info("LushFoliage 26.3 client initialized; grass overlay registered");
     }
 }
